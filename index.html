@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Vishwas Kumar — Google Ads Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0e0e0d;
+    --white: #fafaf8;
+    --cream: #f4f2ec;
+    --accent: #2b5ce6;
+    --accent-light: #e8eeff;
+    --muted: #6b6b67;
+    --border: #e2e0d8;
+    --font-serif: 'Fraunces', Georgia, serif;
+    --font-sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--white);
+    color: var(--black);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 52px;
+    background: rgba(250,250,248,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--font-serif); font-size: 19px; font-weight: 600;
+    color: var(--black); text-decoration: none; letter-spacing: -0.01em;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { font-size: 14px; color: var(--muted); text-decoration: none; font-weight: 400; transition: color .2s; }
+  .nav-links a:hover { color: var(--black); }
+  .nav-cta {
+    background: var(--black); color: var(--white);
+    padding: 10px 22px; border-radius: 8px;
+    font-size: 14px; font-weight: 500; text-decoration: none;
+    transition: background .2s, transform .15s;
+    display: inline-block;
+  }
+  .nav-cta:hover { background: #222; transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    max-width: 1120px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 420px;
+    gap: 64px; align-items: center;
+    padding: 96px 52px 88px;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--accent);
+    background: var(--accent-light); border: 1px solid #c3d0f8;
+    padding: 6px 16px; border-radius: 30px; margin-bottom: 24px;
+  }
+  .hero-tag::before {
+    content: ''; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--accent); display: inline-block;
+  }
+  .hero h1 {
+    font-family: var(--font-serif);
+    font-size: 52px; font-weight: 600; line-height: 1.12;
+    color: var(--black); letter-spacing: -0.03em;
+    margin-bottom: 24px;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero-sub {
+    font-size: 17px; color: var(--muted); line-height: 1.7;
+    margin-bottom: 12px; font-weight: 300;
+  }
+  .hero-trust {
+    font-size: 13px; color: #aaa; margin-bottom: 36px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .hero-trust::before {
+    content: ''; display: inline-block; width: 24px;
+    height: 1px; background: #ccc;
+  }
+  .hero-btns { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--black); color: var(--white);
+    padding: 15px 30px; border-radius: 8px;
+    font-size: 15px; font-weight: 500; text-decoration: none;
+    display: inline-block; transition: background .2s, transform .15s;
+  }
+  .btn-primary:hover { background: #222; transform: translateY(-1px); }
+  .hero-note { font-size: 12px; color: #bbb; margin-top: 12px; }
+
+  /* Avatar */
+  .hero-visual { display: flex; justify-content: center; align-items: center; }
+  .avatar-wrap {
+    width: 360px; height: 360px; border-radius: 50%;
+    background: var(--cream); border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.08);
+  }
+  .avatar-initials {
+    font-family: var(--font-serif);
+    font-size: 96px; font-weight: 600; color: var(--accent);
+    letter-spacing: -6px; line-height: 1;
+  }
+  .avatar-ring {
+    position: absolute; inset: -12px; border-radius: 50%;
+    border: 1.5px dashed #c8d4f8; animation: spin 30s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── STATS STRIP ── */
+  .stats-strip {
+    background: var(--black); color: var(--white);
+    display: flex;
+  }
+  .stat-item {
+    flex: 1; text-align: center; padding: 36px 24px;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    transition: background .2s;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-item:hover { background: rgba(255,255,255,0.04); }
+  .stat-num {
+    font-family: var(--font-serif); font-size: 40px; font-weight: 600;
+    line-height: 1; color: #fff; letter-spacing: -0.02em;
+  }
+  .stat-num span { color: var(--accent); font-style: italic; }
+  .stat-label { font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 8px; font-weight: 300; }
+
+  /* ── BIO ── */
+  .bio-section {
+    max-width: 1120px; margin: 0 auto;
+    padding: 80px 52px 0;
+    display: grid; grid-template-columns: 320px 1fr;
+    gap: 80px; align-items: start;
+  }
+  .bio-label {
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 16px; font-weight: 500;
+  }
+  .bio-name {
+    font-family: var(--font-serif); font-size: 30px; font-weight: 600;
+    margin-bottom: 14px; letter-spacing: -0.02em; line-height: 1.2;
+  }
+  .bio-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 0; }
+  .badge {
+    font-size: 12px; border: 1px solid var(--border); border-radius: 30px;
+    padding: 5px 14px; color: var(--muted); background: var(--cream);
+    font-weight: 400;
+  }
+  .bio-text { font-size: 16px; color: #444; line-height: 1.75; font-weight: 300; }
+  .bio-text p + p { margin-top: 18px; }
+
+  /* ── SECTION HEAD ── */
+  .section-wrap {
+    max-width: 1120px; margin: 72px auto 0; padding: 0 52px;
+  }
+  .section-eyebrow {
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 10px; font-weight: 500;
+  }
+  .section-title {
+    font-family: var(--font-serif); font-size: 34px; font-weight: 600;
+    color: var(--black); letter-spacing: -0.02em; line-height: 1.2;
+  }
+
+  /* ── CARDS ── */
+  .cards-grid {
+    max-width: 1120px; margin: 32px auto 0; padding: 0 52px 88px;
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;
+  }
+  .card {
+    border: 1px solid var(--border); border-radius: 14px;
+    padding: 32px 32px 28px; background: var(--white);
+    transition: border-color .2s, box-shadow .2s, transform .2s;
+  }
+  .card:hover {
+    border-color: #c3d0f8;
+    box-shadow: 0 8px 40px rgba(43,92,230,0.07);
+    transform: translateY(-2px);
+  }
+  .card-eyebrow {
+    font-size: 11px; color: var(--accent); text-transform: uppercase;
+    letter-spacing: 0.1em; margin-bottom: 10px; font-weight: 500;
+  }
+  .card h3 {
+    font-family: var(--font-serif); font-size: 22px; font-weight: 600;
+    margin-bottom: 18px; color: var(--black); letter-spacing: -0.01em;
+  }
+  .card ul { list-style: none; margin-bottom: 24px; }
+  .card ul li {
+    font-size: 14px; color: var(--muted); padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: flex-start; gap: 10px; font-weight: 300;
+  }
+  .card ul li:last-child { border-bottom: none; }
+  .card ul li::before {
+    content: "→"; color: var(--accent); flex-shrink: 0; font-size: 13px; margin-top: 1px;
+  }
+  .card-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 14px; font-weight: 500; color: var(--black);
+    text-decoration: none; border-bottom: 1.5px solid var(--black);
+    padding-bottom: 2px; transition: color .2s, border-color .2s;
+  }
+  .card-link:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ── TESTIMONIAL / CTA ── */
+  .cta-section {
+    background: var(--cream); border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .cta-inner {
+    max-width: 1120px; margin: 0 auto; padding: 72px 52px;
+    display: flex; align-items: center; justify-content: space-between; gap: 48px;
+  }
+  .cta-text { flex: 1; }
+  .cta-text h2 {
+    font-family: var(--font-serif); font-size: 38px; font-weight: 600;
+    letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 14px;
+  }
+  .cta-text h2 em { font-style: italic; color: var(--accent); }
+  .cta-text p { font-size: 16px; color: var(--muted); font-weight: 300; }
+  .cta-action { flex-shrink: 0; text-align: center; }
+  .cta-action .btn-primary { font-size: 16px; padding: 16px 36px; white-space: nowrap; }
+  .cta-action p { font-size: 12px; color: #aaa; margin-top: 10px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black); color: rgba(255,255,255,0.45);
+    padding: 28px 52px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 13px;
+  }
+  footer a { color: rgba(255,255,255,0.45); text-decoration: none; transition: color .2s; }
+  footer a:hover { color: #fff; }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0; transform: translateY(24px);
+    animation: fadeUp .7s ease forwards;
+  }
+  .fade-up:nth-child(2) { animation-delay: .1s; }
+  .fade-up:nth-child(3) { animation-delay: .2s; }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 14px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 48px 24px 40px; gap: 40px; }
+    .hero h1 { font-size: 36px; }
+    .hero-visual { order: -1; }
+    .avatar-wrap { width: 200px; height: 200px; }
+    .avatar-initials { font-size: 60px; }
+    .stats-strip { flex-wrap: wrap; }
+    .stat-item { min-width: 50%; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .bio-section { grid-template-columns: 1fr; padding: 48px 24px 0; gap: 32px; }
+    .section-wrap { padding: 0 24px; }
+    .cards-grid { grid-template-columns: 1fr; padding: 0 24px 56px; }
+    .cta-inner { flex-direction: column; padding: 48px 24px; text-align: center; }
+    footer { padding: 24px; flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Vishwas Kumar</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="https://calendly.com/gracybhatianlsat/30min" target="_blank">Book a call →</a>
+</nav>
+
+<!-- HERO -->
+<section>
+  <div class="hero">
+    <div>
+      <span class="hero-tag">Google Ads Specialist</span>
+      <h1>Grow Revenue With a <em>Proven</em> Google Ads Strategy</h1>
+      <p class="hero-sub">I help businesses grow profitably through clean campaign structure, reliable conversion tracking, and continuous optimisation.</p>
+      <p class="hero-trust">Trusted by 50+ clients · 5+ years Google Ads experience</p>
+      <div class="hero-btns">
+        <a class="btn-primary" href="https://calendly.com/gracybhatianlsat/30min" target="_blank">Book a strategy call →</a>
+      </div>
+      <p class="hero-note">No obligation · No sales pitch · 30-minute clarity call</p>
+    </div>
+    <div class="hero-visual">
+      <div class="avatar-wrap">
+        <div class="avatar-ring"></div>
+        <div class="avatar-initials">VK</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-item">
+    <div class="stat-num">5<span>+</span></div>
+    <div class="stat-label">Years of experience</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">$50K<span>+</span></div>
+    <div class="stat-label">Monthly spend managed</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">35<span>%</span></div>
+    <div class="stat-label">Avg ROAS improvement</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">50<span>+</span></div>
+    <div class="stat-label">Happy clients</div>
+  </div>
+</div>
+
+<!-- BIO -->
+<div class="bio-section" id="about">
+  <div>
+    <p class="bio-label">About me</p>
+    <p class="bio-name">Vishwas Kumar</p>
+    <div class="bio-badges">
+      <span class="badge">Google Ads Certified</span>
+      <span class="badge">5+ years experience</span>
+      <span class="badge">$50K+ monthly spend</span>
+    </div>
+  </div>
+  <div class="bio-text">
+    <p>I work with businesses and scale-ups who want sustainable growth — not short-term hacks. My focus is on building high-performing Google Ads campaigns backed by solid data, smart structure, and relentless optimisation.</p>
+    <p>Whether you're running your first campaign or managing a mature account that needs a fresh direction, I'll help you cut wasted spend and scale what's actually working — profitably.</p>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<div class="section-wrap" id="services">
+  <p class="section-eyebrow">Maximize your ad performance</p>
+  <p class="section-title">How I can help you</p>
+</div>
+
+<div class="cards-grid">
+  <div class="card">
+    <p class="card-eyebrow">Management</p>
+    <h3>Google Ads Management</h3>
+    <ul>
+      <li>Full account audits, rebuilds, and scaling</li>
+      <li>Advanced conversion tracking & quality checks</li>
+      <li>Structured A/B testing & continuous optimisation</li>
+      <li>Focus on profit, not vanity metrics</li>
+    </ul>
+    <a class="card-link" href="https://calendly.com/gracybhatianlsat/30min" target="_blank">Get managed ads →</a>
+  </div>
+
+  <div class="card">
+    <p class="card-eyebrow">Strategy</p>
+    <h3>1-on-1 Strategy Call</h3>
+    <ul>
+      <li>Deep-dive into your account & data</li>
+      <li>Clear, prioritised action plan</li>
+      <li>Scaling & campaign structure recommendations</li>
+      <li>No upsell — just actionable clarity</li>
+    </ul>
+    <a class="card-link" href="https://calendly.com/gracybhatianlsat/30min" target="_blank">Book a call →</a>
+  </div>
+
+  <div class="card">
+    <p class="card-eyebrow">Audit</p>
+    <h3>Account Audit</h3>
+    <ul>
+      <li>Identify wasted budget and quick wins</li>
+      <li>Keyword structure & match type review</li>
+      <li>Bidding strategy assessment</li>
+      <li>Delivered as a clear written report</li>
+    </ul>
+    <a class="card-link" href="https://calendly.com/gracybhatianlsat/30min" target="_blank">Request an audit →</a>
+  </div>
+</div>
+
+<!-- CTA BANNER -->
+<section class="cta-section" id="contact">
+  <div class="cta-inner">
+    <div class="cta-text">
+      <h2>Ready to grow your <em>revenue</em> with Google Ads?</h2>
+      <p>Book a free 30-minute strategy call. No obligation, no sales pitch — just clarity on what's holding your account back and how to fix it.</p>
+    </div>
+    <div class="cta-action">
+      <a class="btn-primary" href="https://calendly.com/gracybhatianlsat/30min" target="_blank">Book a strategy call →</a>
+      <p>Free · 30 minutes · No obligation</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Vishwas Kumar · Google Ads Specialist</span>
+  <a href="https://calendly.com/gracybhatianlsat/30min" target="_blank">Book a call →</a>
+</footer>
+
+</body>
+</html>
